@@ -216,3 +216,17 @@ FROM Matricula AS m
     JOIN Professor AS p ON d.id_professor_ministrante = p.id_professor
 ORDER BY Nome_Aluno,
     Disciplina;
+-- Criar Tabela de Usuários e popular com os dados do arquivo users.txt
+CREATE TABLE Users (
+    user VARCHAR(50) PRIMARY KEY,
+    senha_hash VARCHAR(255) NOT NULL
+);
+-- O hash abaixo corresponde à senha "admin"
+INSERT INTO Users (user, senha_hash)
+VALUES ('admin', '21232f297a57a5a743894a0e4a801fc3');
+-- O hash abaixo corresponde à senha "igor"
+INSERT INTO Users (user, senha_hash)
+VALUES ('igor', 'dd97813dd40be87559aaefed642c3fbb');
+-- O hash abaixo corresponde à senha "judiy"
+INSERT INTO Users (user, senha_hash)
+VALUES ('judiy', 'd3123d3f70618c63b46d7a66444499de');

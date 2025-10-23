@@ -1,0 +1,3 @@
+user: admin senha: admin (hash: 21232f297a57a5a743894a0e4a801fc3)
+user: igor senha: igor (hash: dd97813dd40be87559aaefed642c3fbb)
+user: judiy senha: judiy (hash: d3123d3f70618c63b46d7a66444499de)
