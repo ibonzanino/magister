@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/paginas/styles.css">
+    <title>Professores</title>
+</head>
+<body>
+<h1>Lista de Professores</h1>
+<table border="1">
+<tr><th>ID</th><th>Nome</th><th>Cidade</th><th>Telefone</th></tr>
+{% for prof in professores %}
+<tr><td>{{ prof.id_professor }}</td><td>{{ prof.nome }}</td><td>{{ prof.cidade }}</td><td>{{ prof.telefone }}</td></tr>
+{% endfor %}
+</table>
+<p><a href="/">Voltar</a></p>
+</body>
+</html>

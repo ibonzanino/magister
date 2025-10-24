@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/paginas/styles.css">
+  <title>Selecionar Aluno</title>
+</head>
+<body>
+<h1>Selecionar Aluno para Atestado</h1>
+<ul>
+{% for a in alunos %}
+  <li><a href="/relatorios/aluno/{{ a.id_aluno }}">{{ a.nome }}</a></li>
+{% endfor %}
+</ul>
+<p><a href="/">Voltar</a></p>
+</body>
+</html>

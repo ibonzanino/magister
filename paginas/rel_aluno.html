@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/paginas/styles.css">
+  <title>Atestado de Matrícula</title>
+</head>
+<body>
+<h1>Atestado de Matrícula</h1>
+{% if aluno_nome %}
+  <h2>{{ aluno_nome }}</h2>
+  {% if registros %}
+    <table border="1" style="border-collapse:collapse; margin-bottom: 16px;">
+      <tr><th>Disciplina</th><th>Professor</th><th>Nota1</th><th>Nota2</th><th>Nota3</th><th>Nota4</th><th>Média</th><th>Situação</th></tr>
+      {% for r in registros %}
+        <tr>
+          <td>{{ r.disciplina }}</td>
+          <td>{{ r.professor or '-' }}</td>
+          <td>{{ r.nota1 if r.nota1 is not none else '-' }}</td>
+          <td>{{ r.nota2 if r.nota2 is not none else '-' }}</td>
+          <td>{{ r.nota3 if r.nota3 is not none else '-' }}</td>
+          <td>{{ r.nota4 if r.nota4 is not none else '-' }}</td>
+          <td>{{ r.media if r.media is not none else '-' }}</td>
+          <td>{{ r.situacao }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p><em>Aluno não possui matrículas.</em></p>
+  {% endif %}
+{% else %}
+  <p><em>Aluno não encontrado.</em></p>
+{% endif %}
+<p><a href="/relatorios/aluno">Voltar</a> | <a href="/">Página inicial</a></p>
+</body>
+</html>
